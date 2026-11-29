@@ -1,9 +1,9 @@
 ---
 name: write-without-ai-slop
-description: Stops AI-written text from sounding like every other AI. Use when drafting, rewriting or checking anything a person will read, such as posts, emails, website copy, docs, Slack messages and reports. Also use when asked to make a draft sound less like AI, to check or audit a draft for AI patterns, or to remove AI tells. Lists what not to do. Does not teach a writing style.
+description: Stops AI-written text from sounding like every other AI. Use when drafting, rewriting or checking anything a person will read, such as posts, emails, website copy, docs, Slack messages and reports. Also use when asked to make a draft sound less like AI, to check or audit a draft for AI patterns, or to remove AI tells. Lists what not to do. Does not teach a writing style. Covers English and German text.
 license: MIT
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Write without AI slop
@@ -19,8 +19,8 @@ No setup. No questions.
 - No draft, and you are about to write something: follow the rules below while you write, then run the final check on your own draft.
 - Never ask the user anything mid-task. If something is unclear, state one assumption in one line and go on. Ask once only when there is no text and nothing to infer.
 - Find the channel from the text or the request. If it is one of these, read its page before you start: [LinkedIn](references/channels/linkedin.md), [X](references/channels/x.md), [email](references/channels/email.md), [website copy](references/channels/website.md), [docs](references/channels/docs.md), [Slack](references/channels/slack.md), [tickets and issue comments](references/channels/ticket.md), [proposals](references/channels/proposal.md). Any other user-facing text uses this file alone.
-- English only. For other languages, say the tell rules are for English, and apply only the checks for invented facts, padding and sameness.
-- Keep the spelling the text already uses. Flag it when one piece mixes US and UK spelling, or when the input names a reader whose spelling differs.
+- English and German. For German text, also read the [German patterns](references/de/patterns.md), [German words](references/de/words.md) and [German channel notes](references/de/channels.md). They replace the English examples and word list. The language of the main text decides. A quote keeps its own language. For any other language, say the tell rules are for English and German, and apply only the checks for invented facts, padding and sameness.
+- Keep the spelling and forms the text already uses. Flag it when one piece mixes US and UK spelling, or, in German, du and Sie, gender forms, or Swiss ss in a text that otherwise writes ß, or when the input names a reader whose spelling differs.
 
 ## Always fix
 
@@ -93,5 +93,6 @@ Rewrite at most twice. Then stop and say what is left.
 - [references/patterns.md](references/patterns.md): each pattern with a before and after.
 - [references/words.md](references/words.md): word and phrase list, in tiers.
 - `references/channels/`: one short page per channel, linked above.
-- `scripts/check_text.py`: optional deterministic checks for dashes, numbers, links, code and quotes.
+- `references/de/`: German patterns, words and channel notes, linked above.
+- `scripts/check_text.py`: optional deterministic checks for dashes, numbers, links, code and quotes. Add `--lang de` for German text.
 - `evals/`: test cases.

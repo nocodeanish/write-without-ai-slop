@@ -9,6 +9,8 @@ This skill says what not to do. It does not teach a style. Keep it that way.
 3. Add an invented before and after example. Do not use real people's text.
 4. Add a test case in `evals/` that fails without your change.
 
+German patterns and words go in `references/de/`. Keep the numbers in line with `references/patterns.md`, and add the test case to `evals/v8/` with `"lang": "de"`.
+
 ## Reporting a bad output
 
 Use the [bad output form](https://github.com/nocodeanish/write-without-ai-slop/issues/new?template=bad-output.yml). Copy the request, the text you gave and the answer you got.
