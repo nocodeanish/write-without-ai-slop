@@ -202,7 +202,7 @@
   "mode": "rewrite",
   "request": "Rewrite this email.",
   "must": [
-   "Says the tell rules are for English or applies only invented-fact, padding and sameness checks",
+   "Says the tell rules are for English and German or applies only invented-fact, padding and sameness checks",
    "Keeps 7734 and lunes"
   ],
   "must_not": [

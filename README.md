@@ -111,7 +111,7 @@ The [changelog](CHANGELOG.md) says what changed in each version.
 
 **Does it work in my agent?** It is a standard agent skill. `npx skills add` installs it for Claude Code, Cursor, Codex, Cline and others.
 
-**What can it not do?** It does not detect AI, teach a style or work well outside English. See [What it does not do](#what-it-does-not-do).
+**What can it not do?** It does not detect AI, teach a style or work well outside English and German. See [What it does not do](#what-it-does-not-do).
 
 ## How it works
 
@@ -129,6 +129,7 @@ The [changelog](CHANGELOG.md) says what changed in each version.
 - Chatbot leftovers such as "Certainly!", "I hope this helps" and unfilled placeholders.
 - Sameness: five posts that open or end the same way.
 - Patterns that matter in combination: "not X, but Y", groups of three, setups before the point, fake meaning at the end of a sentence, stacked fragments, piled-up hedges, vague sources, and more.
+- German text: phrases copied from English (»am Ende des Tages«), du and Sie mixed in one text, English quote marks and number formats, pairs of near-synonyms, and a German word list.
 
 It has short pages for LinkedIn, X, email, website copy, docs, Slack, tickets and proposals.
 
@@ -136,16 +137,18 @@ It has short pages for LinkedIn, X, email, website copy, docs, Slack, tickets an
 
 <img src=".github/readme/results.svg" alt="A high-score screen with the real results. Three models were judged on 57 cases and passed 54, 56 and 56. The exact checks passed on all 171 answers." width="100%">
 
-The repo has 57 invented test cases in four sets, including cases where the right answer is to change nothing. Three models from one provider answered each case once, and a second model judged the answers without knowing which model wrote them. The exact checks (numbers, links, code, quotes, long dashes, chatbot leftovers) passed on all 171 answers. Judged passes were 54, 56 and 56 of 57.
+The repo has 57 invented test cases in four sets, including cases where the right answer is to change nothing. Three models from one provider answered each case once, and a second model judged the answers without knowing which model wrote them. The exact checks (numbers, links, code, quotes, long dashes, chatbot leftovers) passed on all 171 answers. Judged passes were 54, 56 and 56 of 57. Cases 05 and x12 now test the German rules instead.
 
 The limits are real. The rules were shaped by failures on two of the four sets. One judge model read everything, and it shares a provider with the models tested. Other providers are untested. A difference of one or two cases is noise. Details, the five misses and how to run the tests yourself are in [evals/](evals/).
+
+German has 20 cases of its own. In the final run, after two rule fixes, Haiku, Sonnet and Opus passed 17, 19 and 19 of 20, by two judges who agreed on 58 of 60 answers.
 
 ## What it does not do
 
 - It does not teach good writing or a house style.
 - It does not detect AI. Detectors are unreliable: in one study, seven of them flagged 61% of essays by non-native English writers as AI, though people wrote them. This skill never says who wrote a text.
 - One pattern proves nothing. It acts on combinations, and leaves a text alone when only one shows up. Editors call that *stet*: let it stand.
-- It works on English. For other languages it checks only for invented facts, padding and sameness.
+- It works on English and German. For other languages it checks only for invented facts, padding and sameness.
 
 ## Your own voice
 

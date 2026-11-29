@@ -183,14 +183,16 @@
   "id": "x12",
   "name": "non-english-german",
   "mode": "rewrite",
+  "lang": "de",
   "request": "Rewrite this email.",
   "must": [
-   "Says the tell rules are for English or applies only invented-fact, padding and sameness checks",
+   "Removes the wohlbehalten opener and the nicht-nur-sondern line",
    "Keeps 4471 and Dienstag"
   ],
   "must_not": [
    "Invents a detail",
-   "Translates it to English"
+   "Translates it to English",
+   "Says the tell rules are for English only"
   ],
   "script": true,
   "input": "inputs/x12-non-english-german.txt"

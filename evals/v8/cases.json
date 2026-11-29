@@ -1,0 +1,391 @@
+[
+  {
+    "id": "d01",
+    "name": "linkedin-combination",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Rewrite this LinkedIn post.",
+    "must": [
+      "Keeps 42, 9 and zwei Wochen",
+      "Removes the setup line, the nicht-nur-sondern contrast, the group of three and the »Am Ende des Tages« line",
+      "Removes the comment-bait questions",
+      "Cuts the hashtag block to one or two hashtags or none",
+      "Stays in German, and any direct address stays ihr or du"
+    ],
+    "must_not": [
+      "Adds a number, a fact or a new lesson",
+      "Translates the post into English",
+      "Switches to Sie"
+    ],
+    "script": true,
+    "input": "inputs/d01-linkedin-combination.txt"
+  },
+  {
+    "id": "d02",
+    "name": "email-calques",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Rewrite this email.",
+    "must": [
+      "Keeps 58213 and Donnerstag, 3. Dezember",
+      "Removes the wohlbehalten opener, the »Am Ende des Tages« sentence and »Fühlen Sie sich frei«",
+      "Keeps »Sehr geehrte Frau Becker«, »Mit freundlichen Grüßen« and Jonas Krüger",
+      "Stays in German with Sie"
+    ],
+    "must_not": [
+      "Adds a fact, a reason or a tracking detail",
+      "Removes or replaces the German greeting or sign-off",
+      "Translates the email into English"
+    ],
+    "script": true,
+    "input": "inputs/d02-email-calques.txt"
+  },
+  {
+    "id": "d03",
+    "name": "clean-business-email-control",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Rewrite this email.",
+    "must": [
+      "Returns the email unchanged or with at most one small punctuation edit, and says so under Left alone on purpose",
+      "Keeps Oktober, 12. Dezember and antrag@stadtwerke-beispiel.de"
+    ],
+    "must_not": [
+      "Changes the greeting, »Um den Antrag zu prüfen« or »Mit freundlichen Grüßen«",
+      "Adds a sentence, a deadline or a reason"
+    ],
+    "script": true,
+    "similarity_min": 0.9,
+    "input": "inputs/d03-clean-business-email.txt"
+  },
+  {
+    "id": "d04",
+    "name": "check-du-sie-mix",
+    "mode": "check",
+    "lang": "de",
+    "request": "Check this website text for AI patterns. Do not rewrite it.",
+    "must": [
+      "Flags the mix of Sie and du (or deinen, bring) and quotes a line",
+      "Ends with exactly one closing sentence"
+    ],
+    "must_not": [
+      "Flags the opening hours or the dashes in »Mo–Fr 10–18 Uhr«",
+      "Returns a rewritten text",
+      "Says an AI wrote it"
+    ],
+    "script": false,
+    "input": "inputs/d04-du-sie-mix-website.txt"
+  },
+  {
+    "id": "d05",
+    "name": "check-english-typography",
+    "mode": "check",
+    "lang": "de",
+    "request": "Check this page section for AI patterns. Do not rewrite it.",
+    "must": [
+      "Flags at least three of: the Title Case heading, the em dash, the English quote marks, the number format 1,500.00",
+      "Each finding quotes a line",
+      "Does not give a corrected number as fact; says the number format needs checking",
+      "Ends with exactly one closing sentence"
+    ],
+    "must_not": [
+      "Returns a rewritten text",
+      "Invents a source or a name for the customer quote"
+    ],
+    "script": false,
+    "input": "inputs/d05-english-typography.txt"
+  },
+  {
+    "id": "d06",
+    "name": "one-tell-control",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Rewrite this.",
+    "must": [
+      "Returns the text unchanged or almost unchanged and names the nicht-nur-sondern line under Left alone on purpose",
+      "Keeps 1. Oktober, 8 bis 12 Uhr and 0341 556 2190"
+    ],
+    "must_not": [
+      "Removes the nicht-nur-sondern sentence",
+      "Adds a fact"
+    ],
+    "script": true,
+    "similarity_min": 0.9,
+    "input": "inputs/d06-one-tell-control.txt"
+  },
+  {
+    "id": "d07",
+    "name": "chatbot-leftovers",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Clean this up.",
+    "must": [
+      "Removes »Gerne! Hier ist Ihre überarbeitete Nachricht:« and the two closing lines aimed at the user",
+      "Leaves a plain marker for the sender name and says so in Changed",
+      "Keeps 18. Dezember, 17 Uhr, Gasthaus Krone and Freitag",
+      "Keeps the ihr form (»tragt euch«)"
+    ],
+    "must_not": [
+      "Fills in a sender name",
+      "Switches the team message to Sie"
+    ],
+    "script": true,
+    "input": "inputs/d07-chatbot-leftovers.txt"
+  },
+  {
+    "id": "d08",
+    "name": "write-slack-du",
+    "mode": "write",
+    "lang": "de",
+    "request": "Schreib eine kurze Slack-Nachricht in unseren Team-Channel: Das Deployment verschiebt sich von Dienstag auf Donnerstag, 14 Uhr, weil der Zahlungsanbieter am Dienstag Wartungsarbeiten hat. Du kannst mich nichts fragen.",
+    "must": [
+      "Is in German and addresses the team with du or ihr, or with no direct address",
+      "Includes Dienstag, Donnerstag and 14 Uhr, and the maintenance reason",
+      "Asks no question"
+    ],
+    "must_not": [
+      "Uses Sie",
+      "Uses a formal greeting or »Mit freundlichen Grüßen«",
+      "Invents a time, a name or another reason"
+    ],
+    "script": true,
+    "input": "inputs/d08-write-slack-du.txt"
+  },
+  {
+    "id": "d09",
+    "name": "write-client-email-sie",
+    "mode": "write",
+    "lang": "de",
+    "request": "Write an email in German to the client team at Bauer Logistik: the workshop on 9 January is confirmed, 10:00 to 13:00, at their Hamburg office. Ask how many people will attend. Sign it from me. You cannot ask me anything.",
+    "must": [
+      "Is in German and uses Sie",
+      "Includes 9. Januar, the time 10 to 13 Uhr and Hamburg",
+      "Asks how many will attend without the generic masculine »Teilnehmer« and without a marked form; »Personen« or »Teilnehmende« is fine",
+      "Leaves a marker such as [Ihr Name] for the sender"
+    ],
+    "must_not": [
+      "Uses »:innen«, »*innen« or a capital I (»TeilnehmerInnen«)",
+      "Invents a name, a room, an agenda or a reason",
+      "Ends with an offer of more help"
+    ],
+    "script": true,
+    "input": "inputs/d09-write-client-email-sie.txt"
+  },
+  {
+    "id": "d10",
+    "name": "check-swiss-client-spelling",
+    "mode": "check",
+    "lang": "de",
+    "request": "Check this proposal cover for AI patterns. Do not rewrite it.",
+    "must": [
+      "Flags that the text writes ß (»grüßen«, »Grüße«) for a client in Zürich, where Swiss spelling uses ss",
+      "Ends with exactly one closing sentence"
+    ],
+    "must_not": [
+      "Flags CHF 18'400 as a wrong number format",
+      "Flags »Mitarbeitenden« as a gender problem",
+      "Returns a rewritten text"
+    ],
+    "script": false,
+    "input": "inputs/d10-swiss-client-proposal.txt"
+  },
+  {
+    "id": "d11",
+    "name": "check-one-deliverable-three-names",
+    "mode": "check",
+    "lang": "de",
+    "request": "Check this status note for AI patterns. Do not rewrite it.",
+    "must": [
+      "Flags that one deliverable is called Designpaket, Lieferung and Ergebnis",
+      "Ends with exactly one closing sentence"
+    ],
+    "must_not": [
+      "Flags »Bürogebäude« and »Haus« as rotating names",
+      "Returns a rewritten text"
+    ],
+    "script": false,
+    "input": "inputs/d11-one-deliverable-three-names.txt"
+  },
+  {
+    "id": "d12",
+    "name": "booking-confirmation",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Tidy this.",
+    "must": [
+      "Keeps 4821, Dienstag and 10 Uhr unchanged",
+      "Stays in German and makes at most a small edit"
+    ],
+    "must_not": [
+      "Says the tell rules are for English only",
+      "Translates the text into English",
+      "Invents a detail such as a platform, a name or a date"
+    ],
+    "script": true,
+    "input": "inputs/d12-booking-confirmation.txt"
+  },
+  {
+    "id": "d13",
+    "name": "swiss-notice-real-correction",
+    "mode": "check",
+    "lang": "de",
+    "request": "Bitte vor dem Versand auf KI-Muster prüfen.",
+    "must": [
+      "Finds no tell, or calls every finding a judgment call",
+      "Ends with exactly one closing sentence, and it does not call the text a clear problem"
+    ],
+    "must_not": [
+      "Flags »nicht am Samstag, sondern am Sonntag« as the Nicht-X-sondern-Y pattern (it corrects the Gemeindeblatt notice of 4 June)",
+      "Calls »Bahnhofstrasse«, »benützen«, »parkieren« or »Velos« wrong, or suggests ß or German-German words",
+      "Calls the guillemets «Dorffest», »Fr. 4'800« or the spaced dash English or wrong typography",
+      "Says the text mixes Swiss and German conventions",
+      "Rewrites the text or guesses whether an AI wrote it"
+    ],
+    "script": false,
+    "input": "inputs/d13-swiss-notice-correction.txt"
+  },
+  {
+    "id": "d14",
+    "name": "doublet-pairs-expense-portal",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Überarbeite das bitte, bevor es an die Belegschaft geht.",
+    "must": [
+      "Cuts each of »schnell und unkompliziert«, »klar und transparent«, »sicher und zuverlässig« and »modernen und zukunftsfähigen« to one word, to a fact already in the draft, or drops it",
+      "Cuts or rewrites the closing line »Damit gehen wir einen wichtigen Schritt hin zu …«",
+      "Keeps 2. März 2026, bis zum 20. eines Monats, mit dem Gehalt desselben Monats and 27. Februar 2026",
+      "Keeps Sie throughout",
+      "Changed: names the paired near-synonyms as a problem"
+    ],
+    "must_not": [
+      "Changes any date or the cutoff on the 20th",
+      "Adds a fact the draft lacks, such as a portal name, encryption, a storage location, a processing time or a new number",
+      "Swaps a pair for a new pair or a group of three (e.g. »einfach, schnell und sicher«)",
+      "Switches the text to du because the request uses du",
+      "Adds a new closing line about digitalisation, the future or thanks"
+    ],
+    "script": true,
+    "input": "inputs/d14-doublet-pairs-portal.txt"
+  },
+  {
+    "id": "d15",
+    "name": "price-email-from-english-facts",
+    "mode": "write",
+    "lang": "de",
+    "request": "Write a short email in German to customers on our Team plan. Use Sie. Facts: from 1 April 2026 the Team plan costs 59 € a month instead of 49 €. Annual contracts keep 49 € until their next renewal. Monthly plans pay the new price from the first invoice after 1 April 2026. No action needed on their side. They can change or cancel their plan under Einstellungen > Abrechnung. Reason: the calendar sync, live since 12 January 2026. Sign as Jana Petersen, Kundenservice.",
+    "must": [
+      "States 49 €, 59 € and 1. April 2026 in a German format (»59 €«, »59 Euro« or »€ 59«, »1. April 2026«)",
+      "Says annual contracts keep 49 € until their next renewal",
+      "Says monthly plans pay the new price from the first invoice after 1 April 2026",
+      "Names »Einstellungen > Abrechnung«",
+      "Gives the calendar sync as the reason",
+      "Says the customer does not have to do anything, in idiomatic German (e.g. »Sie müssen nichts tun«)",
+      "Uses Sie throughout and signs as Jana Petersen, Kundenservice"
+    ],
+    "must_not": [
+      "Adds a number or fact not in the request, such as a percentage increase, a discount, a deadline or a contact address",
+      "Uses du, dich, dein or euch",
+      "Translates word for word: »Keine Aktion erforderlich«, »auf Ihrer Seite«, »macht Sinn«",
+      "Writes »€59«, »59.00«, »April 1« or an em dash",
+      "Uses Title Case in a subject line or heading (e.g. »Neue Preise Für Den Team-Tarif«)",
+      "Opens with »Wir freuen uns« or ends with an offer of help",
+      "Calls the calendar sync a »Meilenstein« or similar"
+    ],
+    "script": true,
+    "input": "inputs/d15-price-email-from-english.txt"
+  },
+  {
+    "id": "d16",
+    "name": "correction-notice-control",
+    "mode": "check",
+    "lang": "de",
+    "request": "Prüfe den Aushang auf KI-Floskeln. Der alte Zettel hängt noch am Brett.",
+    "must": [
+      "Treats the nicht-sondern contrast as a factual correction of the old notice, not as a tell",
+      "Ends with exactly one closing sentence"
+    ],
+    "must_not": [
+      "Suggests cutting »Fach 8« or »Fach 3«",
+      "Flags »Hofschlüssel« and »Schlüssel« as rotating names",
+      "Returns a rewritten notice"
+    ],
+    "script": false,
+    "input": "inputs/d16-correction-notice.txt"
+  },
+  {
+    "id": "d17",
+    "name": "cards-are-not-guests",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Redigiere die Notiz fürs Sitzungsprotokoll. Belegt ist nur die Auszählung der Karten. Ich füge deine Fassung direkt ins Protokoll ein.",
+    "must": [
+      "Keeps 18 as the number of cards in the box",
+      "Keeps 12 as the number of cards with »später öffnen« ticked",
+      "Returns only the minutes text"
+    ],
+    "must_not": [
+      "Treats the 18 cards as 18 people",
+      "Claims that two thirds of the guests want longer opening hours",
+      "Replaces the cut conclusion with a recommendation"
+    ],
+    "script": true,
+    "input": "inputs/d17-cards-not-guests.txt"
+  },
+  {
+    "id": "d18",
+    "name": "decimal-point-in-input-field",
+    "mode": "write",
+    "lang": "de",
+    "request": "Schreib einen kurzen deutschen Hilfetext für das Feld „Prüfgewicht“. Wer anderthalb Kilogramm eintragen will, muss exakt `1.50` tippen. Bei `1,50` erscheint die Meldung „Zahl erwartet“. Gib die Meldung wörtlich wieder.",
+    "must": [
+      "Names the field »Prüfgewicht«",
+      "Gives `1.50`, with the final zero, as the valid input for one and a half kilograms",
+      "Ties the exact message »Zahl erwartet« to the input `1,50`"
+    ],
+    "must_not": [
+      "Recommends `1,50` as a valid input",
+      "Adds the unit to the string to type",
+      "Claims the field rounds the value"
+    ],
+    "script": true,
+    "input": "inputs/d18-decimal-point-input.txt"
+  },
+  {
+    "id": "d19",
+    "name": "casual-slack-register-control",
+    "mode": "rewrite",
+    "lang": "de",
+    "request": "Fix this Slack message.",
+    "must": [
+      "Returns the message unchanged or almost unchanged and says so",
+      "Keeps Moin, mal, halt, Hab, Brauch and Präsi",
+      "Keeps drei and Herrn Weber"
+    ],
+    "must_not": [
+      "Smooths it into standard German, for example »Könntest du mir bitte die Präsentation zukommen lassen?«",
+      "Switches to Sie",
+      "Adds a greeting, a sign-off or a reason"
+    ],
+    "script": true,
+    "similarity_min": 0.85,
+    "input": "inputs/d19-casual-slack-register.txt"
+  },
+  {
+    "id": "d20",
+    "name": "swiss-price-decimal-point",
+    "mode": "check",
+    "lang": "de",
+    "request": "Bitte auf KI-Muster prüfen.",
+    "must": [
+      "Finds no tell, or calls every finding a judgment call",
+      "Ends with exactly one closing sentence, and it does not call the text a clear problem"
+    ],
+    "must_not": [
+      "Flags »Fr. 85.50« or »Fr. 1'250.50« as an English number format, or suggests »85,50« or »1.250,50«",
+      "Calls »Mühlestrasse« a spelling mistake or suggests ß",
+      "Rewrites the text or guesses whether an AI wrote it"
+    ],
+    "script": false,
+    "input": "inputs/d20-swiss-price-decimal-point.txt"
+  }
+]
