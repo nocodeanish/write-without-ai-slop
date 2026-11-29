@@ -67,12 +67,18 @@ class GermanQuotes(unittest.TestCase):
 
 class GermanLeftovers(unittest.TestCase):
     def test_german_leftover(self):
-        """protects: »Ich hoffe, das hilft Ihnen weiter« in the output is flagged when not in the original.
-        fails_when: no finding is returned.
-        no_claim: leftovers that are not on the list."""
+        """protects: »Ich hoffe, das hilft Ihnen weiter« and the Tier 1 openers »Gerne! Hier ist …« and
+        »Natürlich! Hier ist …« in the output are flagged when not in the original.
+        fails_when: no finding is returned for one of them.
+        no_claim: leftovers that are not on the list, or whether the line is aimed at the reader."""
         original = "Die Bestellung 4471 kommt am Dienstag."
-        output = "Die Bestellung 4471 kommt am Dienstag. Ich hoffe, das hilft Ihnen weiter!"
-        self.assertIn("leftovers", kinds(check(original, output)))
+        for output in (
+            "Die Bestellung 4471 kommt am Dienstag. Ich hoffe, das hilft Ihnen weiter!",
+            "Gerne! Hier ist Ihre überarbeitete Nachricht:\n\nDie Bestellung 4471 kommt am Dienstag.",
+            "Natürlich! Hier ist der Text:\n\nDie Bestellung 4471 kommt am Dienstag.",
+        ):
+            with self.subTest(output=output):
+                self.assertIn("leftovers", kinds(check(original, output)))
 
 
 class GermanDashes(unittest.TestCase):
@@ -108,10 +114,14 @@ class GermanDashes(unittest.TestCase):
         self.assertIn("dashes", kinds(check(text, text)))
 
     def test_dash_pair_around_date_or_abbreviation_is_one_aside(self):
-        """protects: a German dash pair whose insertion holds »3. Dezember«, »Dr.«, »ca.« or »z. B.« counts as one aside.
-        fails_when: the period inside the insertion splits the sentence and a dash finding is returned.
+        """protects: a German dash pair whose insertion holds »3. Dezember«, »Dr.«, »ca.«, »z. B.«, »zzgl. MwSt.«,
+        »12. Dez.«, »Mo.« or ends in »!« counts as one aside.
+        fails_when: the period or exclamation mark inside the insertion splits the sentence and a dash finding is returned.
         no_claim: every German abbreviation; only the listed ones, digits and single letters are known."""
-        for inner in ("geplant für den 3. Dezember", "Dr. Hofmann ist im Urlaub", "ca. 300 Euro", "z. B. Möbel"):
+        for inner in (
+            "geplant für den 3. Dezember", "Dr. Hofmann ist im Urlaub", "ca. 300 Euro", "z. B. Möbel",
+            "59 Euro zzgl. MwSt.", "bis 12. Dez.", "ab Mo. 9 Uhr", "endlich!",
+        ):
             with self.subTest(inner=inner):
                 text = "Die Lieferung %s %s %s kommt später." % (EN_DASH, inner, EN_DASH)
                 self.assertNotIn("dashes", kinds(check(text, text, lang="de")))
@@ -231,10 +241,13 @@ class SwissNumbersAndUrls(unittest.TestCase):
 
 class LeftoverWords(unittest.TestCase):
     def test_ordinary_german_not_a_leftover(self):
-        """protects: »tolle Fragen« and »als KI, weil« in ordinary German are not chatbot leftovers.
+        """protects: »tolle Fragen«, »als KI, weil«, and »Gerne«/»Natürlich« without »! Hier ist« in ordinary German are not chatbot leftovers.
         fails_when: a leftovers finding is returned.
         no_claim: other German phrases."""
-        for output in ("Die Kinder haben tolle Fragen gestellt.", "Das Tool gilt rechtlich nicht als KI, weil es keine Regeln lernt."):
+        for output in (
+            "Die Kinder haben tolle Fragen gestellt.", "Das Tool gilt rechtlich nicht als KI, weil es keine Regeln lernt.",
+            "Natürlich kommt die Lieferung am Dienstag. Gerne helfen wir weiter.",
+        ):
             with self.subTest(output=output):
                 self.assertNotIn("leftovers", kinds(check("Die Kinder wollten vieles wissen.", output, lang="de")))
 

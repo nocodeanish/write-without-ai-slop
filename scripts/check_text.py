@@ -60,6 +60,8 @@ LEFTOVERS = [
     "as of my last update",
     "as of my knowledge cutoff",
     "ich hoffe, das hilft",
+    "gerne! hier ist",
+    "natürlich! hier ist",
     "als ki-sprachmodell",
     "mein wissensstand reicht",
     "gute frage!",
@@ -67,12 +69,18 @@ LEFTOVERS = [
 ]
 SPACED_EN_DASH = re.compile(r"(?<!\S)" + EN_DASH + r"(?!\S)")
 LIST_MARKER = re.compile(r"(?m)^[ \t]*" + EN_DASH + r"[ \t]")
-SENTENCE_END = re.compile(r"[.!?][\"“”»«’']*\s+")
+# A mark followed by a dash does not end a sentence: an aside such as
+# »endlich!« keeps its closing dash in the same sentence.
+SENTENCE_END = re.compile(r"[.!?][\"“”»«’']*\s+(?![\s" + EN_DASH + EM_DASH + "])")
 # A period after one of these, a number or a single letter does not end a
-# German sentence: »Dr. Hofmann«, »ca. 300«, »3. Dezember«, »z. B.«.
+# German sentence: »Dr. Hofmann«, »ca. 300«, »3. Dezember«, »z. B.«,
+# »zzgl. MwSt.«, »Mo. 9 Uhr«, »12. Dez.«.
 ABBREVIATIONS = {
-    "abs", "bspw", "bzw", "ca", "dr", "etc", "evtl", "ff", "fr", "ggf", "hr", "inkl",
-    "mio", "mrd", "nr", "prof", "sog", "st", "str", "tel", "usw", "vgl", "zzgl",
+    "abs", "abt", "apr", "aug", "bspw", "bzgl", "bzw", "ca", "dez", "di", "do", "dr",
+    "ehem", "etc", "evtl", "feb", "ff", "fr", "geb", "gem", "ggf", "hr", "hrsg", "inkl",
+    "jan", "jh", "jul", "jun", "kap", "lt", "max", "mi", "min", "mind", "mio", "mo",
+    "mrd", "mtl", "mwst", "mär", "nov", "nr", "okt", "pkt", "prof", "sa", "sep", "sept",
+    "sog", "st", "std", "str", "tel", "tsd", "usw", "vgl", "zzgl",
 }
 LANGS = ("en", "de")
 RESIDUE = ["utm_source=chatgpt.com", "utm_source=openai", "turn0search", "contentreference", "oaicite"]
