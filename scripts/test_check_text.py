@@ -157,6 +157,29 @@ class GermanDashes(unittest.TestCase):
         text = "Bitte mitbringen:\n%s Brot\n%s Milch\n%s Eier" % (EN_DASH, EN_DASH, EN_DASH)
         self.assertNotIn("dashes", kinds(check(text, text, lang="de")))
 
+    def test_line_break_ends_a_sentence(self):
+        """protects: with lang="de", a line break ends a sentence, so a post with one dash on each of two lines, or two
+        list items with one dash each, counts two dashes.
+        fails_when: the two lines merge into one sentence, their dashes count as one pair and no finding is returned.
+        no_claim: hard-wrapped prose, where a pair split across two lines now counts as two dashes."""
+        for text in (
+            "Wir liefern am Dienstag %s pünktlich wie immer\nDie Rechnung folgt %s per Post" % (EN_DASH, EN_DASH),
+            "Bitte mitbringen:\n%s Brot %s frisch vom Bäcker\n%s Milch %s gut gekühlt" % (EN_DASH, EN_DASH, EN_DASH, EN_DASH),
+        ):
+            with self.subTest(text=text):
+                self.assertIn("dashes: paragraph 1 has 2 long dashes", check(text, text, lang="de"))
+
+    def test_long_paragraph_splits_in_linear_time(self):
+        """protects: splitting one German paragraph into sentences looks back only at the word before each period, so
+        10,000 abbreviations take well under a second.
+        fails_when: the split rescans the open sentence at every period and takes over 2 seconds.
+        no_claim: a speed target; the bound only separates linear from quadratic."""
+        import time
+        text = "Siehe " + " ".join("Nr. %d" % i for i in range(10000)) + " am Ende."
+        started = time.perf_counter()
+        check(text, text, lang="de")
+        self.assertLess(time.perf_counter() - started, 2.0)
+
 
 class QuotePairs(unittest.TestCase):
     def test_short_guillemet_terms_not_a_quote(self):
@@ -237,6 +260,18 @@ class SwissNumbersAndUrls(unittest.TestCase):
         original = 'Siehe "https://example.org/preise".'
         output = "Siehe „https://example.org/preise“."
         self.assertNotIn("urls", kinds(check(original, output, lang="de")))
+
+    def test_url_with_apostrophe_in_path(self):
+        """protects: regression vs main, a URL whose path holds a curly apostrophe is read whole, so changing the part
+        after it is a new URL, while the mark that closes a ‚…‘ or ‘…’ quote around a URL is not part of it.
+        fails_when: no urls finding is returned for the changed path, or one is returned for the quote swap.
+        no_claim: a straight apostrophe inside a URL, which still ends it."""
+        original = "Details: https://example.org/O’Brien/billing"
+        output = "Details: https://example.org/O’Brien/admin"
+        self.assertIn("urls", kinds(check(original, output)))
+        for quoted in ("Siehe ‚https://example.org/preise‘.", "See ‘https://example.org/preise’."):
+            with self.subTest(quoted=quoted):
+                self.assertNotIn("urls", kinds(check('Siehe "https://example.org/preise".', quoted, lang="de")))
 
 
 class LeftoverWords(unittest.TestCase):

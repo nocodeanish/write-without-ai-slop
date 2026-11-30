@@ -22,6 +22,7 @@ With --lang de (de-CH and de-AT work too), the dash check follows German
 punctuation: em dashes and spaced en dashes count, but ranges (Mo-Fr, 9-17 Uhr
 with an en dash), the Austrian price notation and list markers do not, and a
 pair of spaced en dashes around one insertion in one sentence counts as one.
+A line break ends a sentence.
 Everything else is the same for every language.
 
 Exit code 0 means no findings. 1 means findings. 2 means bad usage.
@@ -38,7 +39,9 @@ EN_DASH = chr(0x2013)
 # A Swiss amount such as 1'250.50 is one number: an apostrophe followed by
 # three digits groups thousands.
 NUMBER = re.compile(r"\d(?:[\d,.]|['’](?=\d{3}))*%?")
-URL = re.compile(r"https?://[^\s)\]>\"'“”„«»‘’‚]+")
+# A curly apostrophe can sit inside a path (/O’Brien/); norm_url strips one
+# that closes a quote.
+URL = re.compile(r"https?://[^\s)\]>\"'“”„«»‚]+")
 FENCE = re.compile(r"```.*?```", re.DOTALL)
 # English quotes keep their earlier pattern, so English findings do not
 # change. German and Swiss pairs are matched in full, short ones too, so the
@@ -89,7 +92,7 @@ RESIDUE = ["utm_source=chatgpt.com", "utm_source=openai", "turn0search", "conten
 def norm_url(url):
     """Drop utm_ tracking parameters, so removing them is not a new URL."""
     url = re.sub(r"[?&]utm_[^&\s]*", "", url)
-    return url.rstrip(".,;")
+    return url.rstrip(".,;‘’")
 
 
 def norm_numbers(text):
@@ -98,12 +101,13 @@ def norm_numbers(text):
 
 
 def sentences(paragraph):
-    """Split a German paragraph into sentences, keeping »3. Dezember«, »Dr.«
-    and »z. B.« inside their sentence."""
+    """Split one line of a German paragraph into sentences, keeping
+    »3. Dezember«, »Dr.« and »z. B.« inside their sentence."""
     parts, start = [], 0
     for match in SENTENCE_END.finditer(paragraph):
         if paragraph[match.start()] == ".":
-            word = re.search(r"(\w+)$", paragraph[start:match.start()])
+            # Only the word before the period matters, so look back a short way.
+            word = re.search(r"(\w+)$", paragraph[max(start, match.start() - 40):match.start()])
             word = word.group(1) if word else ""
             if word.isdigit() or len(word) == 1 or word.lower() in ABBREVIATIONS:
                 continue
@@ -119,13 +123,15 @@ def count_dashes(paragraph, lang="en"):
     German (lang="de"): em dashes and spaced en dashes count. Ranges (Mo-Fr
     with an en dash), the Austrian price notation and en dashes used as list
     markers do not, and a pair of spaced en dashes in one sentence is one
-    aside."""
+    aside. A line break ends a sentence: posts and lists put one thought on
+    each line."""
     if lang != "de":
         return paragraph.count(EM_DASH) + paragraph.count(EN_DASH)
     count = 0
-    for sentence in sentences(LIST_MARKER.sub("", paragraph)):
-        spaced = len(SPACED_EN_DASH.findall(sentence))
-        count += sentence.count(EM_DASH) + (1 if spaced == 2 else spaced)
+    for line in LIST_MARKER.sub("", paragraph).split("\n"):
+        for sentence in sentences(line):
+            spaced = len(SPACED_EN_DASH.findall(sentence))
+            count += sentence.count(EM_DASH) + (1 if spaced == 2 else spaced)
     return count
 
 
