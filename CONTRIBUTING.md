@@ -31,6 +31,8 @@ Short sentences, plain words, one idea per sentence. No long dashes. Label a cla
 
 See `evals/README.md`. Run `python3 scripts/check_text.py ORIGINAL OUTPUT` after any change to the checks.
 
+`scripts/test_check_text.py` and `scripts/test_grade.py` hold unit tests for `scripts/check_text.py` and `evals/grade.py`. Run them with `python3 -m unittest discover -s scripts -p "test_*.py"` after you change either script. They also run on every pull request.
+
 Run `python3 scripts/check_consistency.py` before you open a pull request. It checks that the version, the test counts and the links agree across files, and the same check runs on every pull request. If you add a test case, update the counts in `evals/README.md`.
 
 ## README art
