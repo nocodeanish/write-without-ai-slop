@@ -11,8 +11,9 @@ machine can check exactly:
   numbers   every number in OUTPUT is also in ORIGINAL
   urls      every URL in OUTPUT is also in ORIGINAL
   code      every fenced code block in ORIGINAL appears unchanged in OUTPUT
-  quotes    every quoted passage of 3+ words in ORIGINAL appears in OUTPUT,
-            in "...", curly English, German low-high and guillemet quotes
+  quotes    every quoted passage of 3+ words and 12+ characters in ORIGINAL
+            appears in OUTPUT, in "...", curly English, German low-high and
+            guillemet quotes
   ids       every ticket ID (ABC-123), @mention and branch name (fix/name) in ORIGINAL appears in OUTPUT
   dashes    no paragraph in OUTPUT has more than one em or en dash
   leftovers no chatbot leftover phrase, English or German, appears in OUTPUT

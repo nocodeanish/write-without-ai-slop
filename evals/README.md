@@ -6,7 +6,7 @@
 
 1. `python3 evals/make_prompts.py [SET_DIR]` writes a `prompts.md` with each request and text, and no pass criteria. `SET_DIR` is `evals` or any of `evals/v2` to `evals/v8`.
 2. Give your model the skill folder and that file. Save each answer as `<case id>.md` in a folder of your choice.
-3. `python3 evals/grade.py RUN_DIR [SET_DIR]` runs the exact checks: numbers, links, code blocks, quotes, long dashes, chatbot leftovers. A case marked `"lang": "de"` gets the German dash count.
+3. `python3 evals/grade.py RUN_DIR [SET_DIR]` runs the exact checks: numbers, links, code blocks, quotes, long dashes, chatbot leftovers. A case marked `"lang": "de"` gets the German dash count. A case marked `"script": false` skips them: its answer is a list of findings, not a text.
 4. A person or a second model reads the answers against `must` and `must_not` in `cases.json`. Hide which model wrote which answer: `python3 evals/judge_pack.py SET_DIR OUT_DIR LABEL=RUN_DIR ...` shuffles the answers under letters, `python3 evals/score.py JUDGE_MAP VERDICTS...` totals the verdicts per label, and `python3 evals/measure.py SKILL_DIR [LABEL=RUN_DIR ...]` reports load size and answer length.
 
 ## Results on 0.7.0
@@ -21,7 +21,7 @@
 | Sonnet | 17 / 17 | 17 / 17 | 19 / 19 |
 | Opus | 18 / 18 | 19 / 19 | 19 / 19 |
 
-In the final run, the exact checks passed on every answer and the judges agreed on 58 of 60 answers. The three cases where the right answer is to change nothing (d03, d06, d19) came back unchanged from all three models. On d01 to d19 alone, the final run is 16, 18 and 18 of 19.
+In the final run, the exact checks passed on every answer to the 13 cases that run them (the 7 check cases are judged only), and the judges agreed on 58 of 60 answers. The three cases where the right answer is to change nothing (d03, d06, d19) came back unchanged from all three models. On d01 to d19 alone, the final run is 16, 18 and 18 of 19.
 
 Two rule fixes were made between the runs:
 
