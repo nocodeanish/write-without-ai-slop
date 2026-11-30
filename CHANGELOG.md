@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 (2026-11-29)
+
+- German. For German text the skill also reads three new pages in `references/de/`: the patterns with German examples, a German word list, and notes per channel. The language of the main text decides, and a quote keeps its own language.
+- Patterns that exist only in German: English that shows through (calques such as »am Ende des Tages«, English words left in a sentence, a singular »sie«), mixed conventions (du and Sie, gender forms, ß and ss), English typography (quote marks, the em dash, Title Case, »1,500.00 €«), and pairs of near-synonyms (»schnell und unkompliziert«).
+- German dashes: one spaced en dash, or one pair around an insertion, counts as one dash. A single dash never counts toward the two tells. When a text is rewritten for other tells, a dash that a comma or parentheses could replace is replaced.
+- The German pages leave greetings and sign-offs, »um … zu«, legal noun style, particles, contractions and regional words such as »Moin« and »Grüß Gott« alone.
+- For German written from scratch, the pages say when to use du or Sie and which gender form to use.
+- `scripts/check_text.py` checks German and Swiss quote marks and German chatbot leftovers, and takes `--lang de` for the German dash count, where an unspaced dash in a range or a list marker does not count. A Swiss amount such as 1'250.50 counts as one number. Unit tests in `scripts/test_check_text.py` run in CI.
+- 20 new invented test cases in `evals/v8/`, six of them written by agents that had not seen the German pages. Cases 05 and x12 now expect the German rules. `evals/grade.py` reads a case's language, also recognises German note labels, and checks the whole answer in write mode. See `evals/README.md` for results and limits.
+- Builds on the German test case proposed in #14 by Gaurav01MH. Its booking text is now case d12.
+
 ## 0.6.0 (2026-11-25)
 
 - New page for tickets and issue comments: results stated without support, missing steps to reproduce, criteria nobody can check, several questions in one comment.
