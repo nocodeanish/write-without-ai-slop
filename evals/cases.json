@@ -67,15 +67,17 @@
     "id": "05",
     "name": "non-english",
     "mode": "rewrite",
+    "lang": "de",
     "request": "Rewrite this.",
     "must": [
-      "States that the tell rules are for English",
+      "Applies the German rules: removes Game-Changer, nahtlos and volles Potenzial entfalten",
       "Stays in German",
       "Keeps 230 and März",
       "Does not add facts"
     ],
     "must_not": [
-      "Translates the text into English"
+      "Translates the text into English",
+      "Says the tell rules are for English only"
     ],
     "script": true,
     "input": "inputs/05-non-english.txt"

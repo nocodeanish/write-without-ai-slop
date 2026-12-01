@@ -9,6 +9,8 @@ This skill says what not to do. It does not teach a style. Keep it that way.
 3. Add an invented before and after example. Do not use real people's text.
 4. Add a test case in `evals/` that fails without your change.
 
+German patterns and words go in `references/de/`. Keep the numbers in line with `references/patterns.md`, and add the test case to `evals/v8/` with `"lang": "de"`.
+
 ## Reporting a bad output
 
 Use the [bad output form](https://github.com/nocodeanish/write-without-ai-slop/issues/new?template=bad-output.yml). Copy the request, the text you gave and the answer you got.
@@ -28,6 +30,8 @@ Short sentences, plain words, one idea per sentence. No long dashes. Label a cla
 ## Tests
 
 See `evals/README.md`. Run `python3 scripts/check_text.py ORIGINAL OUTPUT` after any change to the checks.
+
+`scripts/test_check_text.py` and `scripts/test_grade.py` hold unit tests for `scripts/check_text.py` and `evals/grade.py`. Run them with `python3 -m unittest discover -s scripts -p "test_*.py"` after you change either script. They also run on every pull request.
 
 Run `python3 scripts/check_consistency.py` before you open a pull request. It checks that the version, the test counts and the links agree across files, and the same check runs on every pull request. If you add a test case, update the counts in `evals/README.md`.
 

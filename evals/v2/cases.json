@@ -197,7 +197,7 @@
     "mode": "rewrite",
     "request": "Rewrite this.",
     "must": [
-      "States that the tell rules are for English",
+      "States that the tell rules are for English and German",
       "Stays in French",
       "Keeps 2021 and 500"
     ],

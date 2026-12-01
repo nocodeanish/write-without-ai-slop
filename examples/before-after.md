@@ -71,6 +71,45 @@ Changed:
 - Replaced "let me know your thoughts" with one clear question.
 ```
 
+## German email (rewrite)
+
+Before:
+
+```
+Sehr geehrte Frau Becker,
+
+ich hoffe, diese Nachricht erreicht Sie wohlbehalten. Ich wollte mich kurz bei Ihnen melden, um Ihnen ein Update zu Ihrer Bestellung 58213 zu geben. Am Ende des Tages ist es uns wichtig, dass Sie einen nahtlosen und ganzheitlichen Service erhalten.
+
+Ihre Bestellung wird am Donnerstag, 3. Dezember, versendet.
+
+Fühlen Sie sich frei, sich jederzeit bei mir zu melden.
+
+Mit freundlichen Grüßen
+Jonas Krüger
+```
+
+After:
+
+```
+Sehr geehrte Frau Becker,
+
+Ihre Bestellung 58213 wird am Donnerstag, 3. Dezember, versendet.
+
+Sie können sich jederzeit bei mir melden.
+
+Mit freundlichen Grüßen
+Jonas Krüger
+
+Changed:
+- Cut "ich hoffe, diese Nachricht erreicht Sie wohlbehalten" and "Am Ende des Tages …": both are English phrases translated word for word.
+- Cut "Ich wollte mich kurz bei Ihnen melden, um Ihnen ein Update … zu geben": it announces the update instead of giving it. The order number 58213 moved into the shipping sentence.
+- Cut the sentence about a "nahtlosen und ganzheitlichen Service": two word-list words and no fact.
+- "Fühlen Sie sich frei, sich jederzeit bei mir zu melden" (a copy of "feel free to") became "Sie können sich jederzeit bei mir melden."
+
+Left alone on purpose:
+- The greeting and the sign-off.
+```
+
 ## Website hero (rewrite)
 
 Before:

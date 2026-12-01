@@ -23,6 +23,8 @@ if len(sys.argv) > 2:
 
 from check_text import check  # noqa: E402
 
+NOTE_LABELS = ("Changed:", "Left alone on purpose:", "Geändert:", "Bewusst belassen:")
+
 
 def read(path):
     with open(path, encoding="utf-8") as f:
@@ -44,10 +46,15 @@ def main(run_dir):
         original = source + "\n" + case["request"]
         # Check the returned text only. The "Changed:" notes may name the
         # patterns they removed, and that must not count as a finding.
-        body = output.split("\nChanged:")[0].split("\nLeft alone on purpose:")[0]
+        # A German answer may label its notes in German. In write mode the
+        # whole answer is the text, so nothing is cut.
+        body = output
+        if case.get("mode") != "write":
+            for label in NOTE_LABELS:
+                body = body.split("\n" + label)[0]
         notes = []
         if case["script"]:
-            notes += check(original, body, quote_source=source)
+            notes += check(original, body, quote_source=source, lang=case.get("lang", "en"))
         floor = case.get("similarity_min")
         if floor:
             ratio = difflib.SequenceMatcher(None, source.strip(), body.strip()).ratio()
