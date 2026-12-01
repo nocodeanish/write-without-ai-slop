@@ -135,9 +135,9 @@ It has short pages for LinkedIn, X, email, website copy, docs, Slack, tickets an
 
 ## Does it work?
 
-<img src=".github/readme/results.svg" alt="A high-score screen with the real results. Three models were judged on 57 cases and passed 54, 56 and 56. The exact checks passed on all 171 answers." width="100%">
+<img src=".github/readme/results.svg" alt="A high-score screen with the real results for version 0.6.0. Three models were judged on 57 cases and passed 54, 56 and 56. The exact checks passed on all 171 answers." width="100%">
 
-The repo has 57 invented test cases in four sets, including cases where the right answer is to change nothing. Three models from one provider answered each case once, and a second model judged the answers without knowing which model wrote them. The exact checks (numbers, links, code, quotes, long dashes, chatbot leftovers) passed on all 171 answers. Judged passes were 54, 56 and 56 of 57. Cases 05 and x12 now test the German rules instead.
+The repo has 57 invented test cases in four sets, including cases where the right answer is to change nothing. Three models from one provider answered each case once, and a second model judged the answers without knowing which model wrote them. The exact checks (numbers, links, code, quotes, long dashes, chatbot leftovers) passed on all 171 answers. Judged passes were 54, 56 and 56 of 57. These are the 0.6.0 results. Since 0.7.0, cases 05 and x12 test the German rules instead, so those two are not comparable.
 
 The limits are real. The rules were shaped by failures on two of the four sets. One judge model read everything, and it shares a provider with the models tested. Other providers are untested. A difference of one or two cases is noise. Details, the five misses and how to run the tests yourself are in [evals/](evals/).
 

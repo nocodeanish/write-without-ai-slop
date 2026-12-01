@@ -156,7 +156,7 @@ def results():
         pal = {"M": pl["M"], "L": pl["L"], "W": "#ffffff", "K": "#141a30"}
         body.append(f'<g transform="translate({bx+8} {FY-56})"><g class="rr{k}">{sprite(ROBOT, pal, 4)}</g></g>')
         body.append(f'<text class="nm{k}" x="{bx+32}" y="{FY-h-72}" style="font-size:24px;font-weight:800;fill:{GOLD};text-anchor:middle">{v}</text>')
-    body.append(label(150, FY + 26, "of 57 judged", 14, fill="#9aa3c0", weight=600))
+    body.append(label(150, FY + 26, "of 57 judged on 0.6.0", 14, fill="#9aa3c0", weight=600))
     # exact checks
     css.append(stops("big", L, [(0, "opacity:0;transform:scale(.6)"), (3.0, "opacity:0;transform:scale(.6)"), (3.4, "opacity:1;transform:scale(1.12)"), (3.7, "opacity:1;transform:scale(1)"), (L - 1.0, "opacity:1;transform:scale(1)"), (L - .4, "opacity:0"), (L, "opacity:0")]) + run("big", L, "transform-box:fill-box;transform-origin:50% 50%"))
     body.append(f'<g class="big">{icon(CHECK, GREEN, 9, 330, 60)}<text x="408" y="112" style="font-size:60px;font-weight:800;fill:{CREAM}">171</text>'
@@ -167,7 +167,7 @@ def results():
         css.append(window(f"sp{k}", L, 3.6 + k * .3, 3.6 + k * .3 + 1.6, fade=.2))
         body.append(f'<g class="sp{k}">{icon(STARP, GOLD, 4, cx_, cy_)}</g>')
     css.append(stops("scene", L, [(0, "opacity:1"), (L - 1.0, "opacity:1"), (L - .4, "opacity:0"), (L, "opacity:0")]) + run("scene", L))
-    return night(W, H, "A high-score screen with the real results. Three models were judged on 57 cases and passed 54, 56 and 56. The exact checks passed on all 171 answers.",
+    return night(W, H, "A high-score screen with the real results for version 0.6.0. Three models were judged on 57 cases and passed 54, 56 and 56. The exact checks passed on all 171 answers.",
                  f'<g class="scene">{"".join(body)}</g>', "".join(css), ".bar0,.bar1,.bar2{transform:scaleY(1)}.rr0{transform:translateY(-76px)}.rr1,.rr2{transform:translateY(-79px)}.nm0,.nm1,.nm2,.ex,.big{opacity:1}", scale=SCALE)
 
 
